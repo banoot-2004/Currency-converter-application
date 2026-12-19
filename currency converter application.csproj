@@ -1,0 +1,33 @@
+﻿<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)'==''">Debug</Configuration>
+    <Platform Condition="'$(Platform)'==''">AnyCPU</Platform>
+    <ProjectGuid>{2FD13C94-4B23-48CB-ACFD-93F545DAFBAA}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>CurrencyConverterApplication</RootNamespace>
+    <AssemblyName>currency converter application</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <OutputPath Condition="'$(Configuration)'=='Debug'">bin\Debug\Training\</OutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Drawing"/><Reference Include="System.Windows.Forms"/>
+    <Reference Include="System.Web.Extensions"/>
+    <Reference Include="System.Windows.Forms.DataVisualization"/>
+    <Reference Include="System.Data"/>
+    <Reference Include="System.Xml"/>
+    <Compile Include="RateArchive.cs"/>
+    <Compile Include="LoginForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="LoginForm.Designer.cs"><DependentUpon>LoginForm.cs</DependentUpon></Compile>
+    <Content Include="Data\*.json"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Compile Include="Program.cs"/>
+    <Compile Include="Currency.cs"/>
+    <Compile Include="Form1.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Form1.Designer.cs"><DependentUpon>Form1.cs</DependentUpon></Compile>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>
+
+
